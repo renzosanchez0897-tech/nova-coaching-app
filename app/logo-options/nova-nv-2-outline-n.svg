@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <rect width="200" height="200" fill="#050b0d"/>
+  <!-- Back layer: the N as an outline (turquoise edge, dark centre) -->
+  <path d="M48 164 V36 L108 164 V36" fill="none" stroke="#2dd4bf" stroke-width="26"/>
+  <path d="M48 164 V36 L108 164 V36" fill="none" stroke="#050b0d" stroke-width="14"/>
+  <!-- Top layer: the V, solid turquoise -->
+  <path d="M84 40 L122 164 L160 40" fill="none" stroke="#2dd4bf" stroke-width="26"/>
+</svg>

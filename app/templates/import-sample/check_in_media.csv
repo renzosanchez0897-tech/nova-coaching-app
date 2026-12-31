@@ -1,0 +1,4 @@
+external_id,check_in_external_id,kind,path,mime_type
+MED-001,CI-001,photo,photos/SC-001/2026-09-07-front.png,image/png
+MED-002,CI-001,photo,photos/SC-001/2026-09-07-side.png,image/png
+MED-003,CI-003,photo,photos/SC-002/2026-10-05-front.png,image/png

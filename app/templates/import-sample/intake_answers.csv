@@ -1,0 +1,3 @@
+external_id,submission_external_id,client_external_id,form_title,submitted_on,position,question_text,answer_text,answer_number
+INT-001,INTSUB-001,SC-002,Intake questionnaire,2026-10-01,0,What is your main goal?,Lose body fat and keep strength,
+INT-002,INTSUB-001,SC-002,Intake questionnaire,2026-10-01,1,How many days a week can you train?,4,4

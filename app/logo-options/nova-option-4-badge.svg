@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 160" width="400" height="160">
+  <rect width="400" height="160" fill="#050b0d"/>
+  <polygon points="70,36 108.1,58 108.1,102 70,124 31.9,102 31.9,58" fill="#0c6f8f" stroke="#2dd4bf" stroke-width="3"/>
+  <text x="70" y="97" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="46" font-weight="700" fill="#ffffff">N</text>
+  <text x="150" y="93" font-family="Helvetica Neue, Arial, sans-serif" font-size="34" font-weight="300" letter-spacing="14" fill="#2dd4bf">NOVA</text>
+</svg>

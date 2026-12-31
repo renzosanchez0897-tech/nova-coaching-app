@@ -1,0 +1,28 @@
+# Client data: real imports stay here, never in git
+imports/
+
+# macOS
+.DS_Store
+
+# Local Supabase CLI state: holds local keys, never commit
+supabase/.temp/
+
+# Added for the GitHub copy (2026-12-29)
+# NOVA Watchman is its own repository (nova-watchman)
+watchman/
+# Dependencies, builds, local links
+node_modules/
+.next/
+out/
+.vercel/
+*.tsbuildinfo
+next-env.d.ts
+# Settings files with keys: only the template with placeholders is kept
+.env*
+!.env.example
+# Test and coverage reports
+test-results/
+playwright-report/
+blob-report/
+coverage/
+*.log

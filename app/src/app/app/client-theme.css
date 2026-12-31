@@ -1,0 +1,330 @@
+/* The client app's look, in NOVA's own colours. Light is the default: "Teal mist", the same colours as the coach side
+   (src/app/coach/coach-theme.css), so change the two together. Dark is the original look: the dark teal slate page with
+   soft glows and frosted glass cards. System follows the phone. The theme button picks one and a cookie keeps it. The
+   turquoise pebbled texture (public/textures) sits behind the hero and the top bar in every theme. Everything is under
+   .client-app, so the coach side keeps its own styles. The app's colour names (accent, primary, line, ink...) are
+   pointed at the client tokens here, so existing pages take on the same look unchanged. */
+
+.client-app {
+  --brand: #14b8a6;
+  --brand-strong: #0e7490;
+  --brand-grad: linear-gradient(135deg, #14b8a6 0%, #0e7490 100%);
+  --brand-text: #5eead4;
+  --brand-tint: rgba(45, 212, 191, 0.16);
+  --page: #1a2830;
+  --page-bg:
+    radial-gradient(60% 40% at 8% 0%, rgba(20, 184, 176, 0.2), transparent 60%),
+    radial-gradient(50% 40% at 100% 100%, rgba(139, 92, 246, 0.14), transparent 60%),
+    linear-gradient(160deg, #22333a 0%, #1a2830 55%, #1d2c35 100%);
+  --card: rgba(30, 50, 58, 0.62);
+  --card-solid: #1c2f36;
+  --card-line: rgba(94, 234, 212, 0.16);
+  --field: rgba(12, 26, 32, 0.6);
+  --field-line: rgba(94, 234, 212, 0.16);
+  --ink: #f0fdfa;
+  --ink-2: #cce7e6;
+  --ink-3: #9fbdbd;
+  --track: rgba(94, 234, 212, 0.14);
+  --tabbar: rgba(20, 36, 42, 0.86);
+  --good: #14b8a6;
+  --bad-text: #fca5a5;
+  --warn-text: #fde68a;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+  --hero-base: #050b0d;
+  --hero-wash: linear-gradient(180deg, rgba(4, 12, 15, 0.16) 0%, rgba(3, 8, 10, 0.5) 100%);
+  --tile-violet: rgba(139, 92, 246, 0.16);
+  --tile-violet-ink: color-mix(in srgb, #8b5cf6 62%, var(--ink));
+  --tile-amber: rgba(245, 158, 11, 0.15);
+  --tile-amber-ink: color-mix(in srgb, #d97706 66%, var(--ink));
+  color-scheme: dark;
+}
+
+.client-app[data-theme='light'] {
+  --brand: #14606b;
+  --brand-strong: #14606b;
+  --brand-grad: none;
+  --brand-text: #14606b;
+  --brand-tint: #dcecea;
+  --page: #f1f6f4;
+  --page-bg: #f1f6f4;
+  --card: #ffffff;
+  --card-solid: #ffffff;
+  --card-line: #d5e3e0;
+  --field: #ffffff;
+  --field-line: #b9cdc9;
+  --ink: #12343b;
+  --ink-2: #33525a;
+  --ink-3: #4f6a6e;
+  --track: #d5e3e0;
+  --tabbar: rgba(255, 255, 255, 0.94);
+  --good: #14606b;
+  --bad-text: #ab2f2a;
+  --warn-text: #85490f;
+  --shadow: 0 1px 2px rgba(12, 50, 58, 0.05), 0 8px 24px rgba(12, 50, 58, 0.06);
+  --hero-base: #0f424b;
+  --hero-wash: linear-gradient(180deg, rgba(12, 59, 68, 0.76) 0%, rgba(9, 48, 56, 0.86) 100%);
+  --tile-violet: #d9e7ee;
+  --tile-violet-ink: #1f5a73;
+  --tile-amber: #e4ede0;
+  --tile-amber-ink: #3f6148;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: light) {
+  .client-app[data-theme='system'] {
+    --brand: #14606b;
+    --brand-strong: #14606b;
+    --brand-grad: none;
+    --brand-text: #14606b;
+    --brand-tint: #dcecea;
+    --page: #f1f6f4;
+    --page-bg: #f1f6f4;
+    --card: #ffffff;
+    --card-solid: #ffffff;
+    --card-line: #d5e3e0;
+    --field: #ffffff;
+    --field-line: #b9cdc9;
+    --ink: #12343b;
+    --ink-2: #33525a;
+    --ink-3: #4f6a6e;
+    --track: #d5e3e0;
+    --tabbar: rgba(255, 255, 255, 0.94);
+    --good: #14606b;
+    --bad-text: #ab2f2a;
+    --warn-text: #85490f;
+    --shadow: 0 1px 2px rgba(12, 50, 58, 0.05), 0 8px 24px rgba(12, 50, 58, 0.06);
+    --hero-base: #0f424b;
+    --hero-wash: linear-gradient(180deg, rgba(12, 59, 68, 0.76) 0%, rgba(9, 48, 56, 0.86) 100%);
+    --tile-violet: #d9e7ee;
+    --tile-violet-ink: #1f5a73;
+    --tile-amber: #e4ede0;
+    --tile-amber-ink: #3f6148;
+    color-scheme: light;
+  }
+}
+
+/* The app's colour names, pointed at the client tokens. */
+.client-app {
+  --color-canvas: var(--page);
+  --color-surface: var(--card);
+  --color-line: var(--card-line);
+  --color-ink: var(--ink);
+  --color-muted: var(--ink-3);
+  --color-primary: var(--brand-strong);
+  --color-primary-hover: var(--brand-strong);
+  --color-primary-soft: var(--brand-tint);
+  --color-accent: var(--brand-strong);
+  --color-accent-soft: var(--brand-tint);
+  --color-turquoise: var(--brand);
+  --color-good: var(--good);
+  background: var(--page-bg);
+  color: var(--ink);
+  overflow-x: clip;
+}
+
+/* The page behind the app, so an overscroll shows the same colour. The root footer line moves into the app frame. */
+body:has(.client-app) {
+  background: #1a2830;
+}
+body:has(.client-app[data-theme='light']) {
+  background: #f1f6f4;
+}
+@media (prefers-color-scheme: light) {
+  body:has(.client-app[data-theme='system']) {
+    background: #f1f6f4;
+  }
+}
+body:has(.client-app) > footer {
+  display: none;
+}
+
+/* Cards and surfaces from the shared styles: the glass colour with a thin turquoise line. No blur here: a blur would
+   trap any fixed pop-up inside these cards. */
+.client-app :is(.bg-white, .bg-surface) {
+  background-color: var(--card);
+  border-color: var(--card-line);
+  color: var(--ink);
+}
+.client-app :is(input, select, textarea):is(.bg-white, .bg-surface),
+.client-app :is(input, select, textarea) {
+  background-color: var(--field);
+  border-color: var(--field-line);
+  color: var(--ink);
+}
+.client-app :is(input, select, textarea)::placeholder {
+  color: var(--ink-3);
+}
+.client-app :is(.bg-neutral-50, .bg-neutral-100, .bg-neutral-200) {
+  background-color: color-mix(in srgb, var(--brand) 8%, transparent);
+}
+.client-app :is(.bg-primary-soft, .bg-accent-soft) {
+  background-color: var(--brand-tint);
+}
+.client-app .bg-canvas {
+  background-color: var(--page);
+}
+.client-app .bg-primary {
+  background-color: var(--brand-strong);
+  background-image: var(--brand-grad);
+  color: #fff;
+}
+.client-app :is(.text-neutral-900, .text-ink) {
+  color: var(--ink);
+}
+.client-app :is(.text-neutral-800, .text-neutral-700) {
+  color: var(--ink-2);
+}
+.client-app :is(.text-neutral-600, .text-neutral-500, .text-muted) {
+  color: var(--ink-3);
+}
+.client-app :is(.text-primary, .text-accent) {
+  color: var(--brand-text);
+}
+.client-app :is(.text-red-700, .text-red-800, .text-bad) {
+  color: var(--bad-text);
+}
+.client-app :is(.text-amber-900, .text-warn) {
+  color: var(--warn-text);
+}
+.client-app .text-good {
+  color: var(--good);
+}
+.client-app :is(.border-neutral-200, .border-neutral-300, .border-neutral-400, .border-line) {
+  border-color: var(--card-line);
+}
+.client-app [class*='divide-neutral-200'] > * {
+  border-color: var(--card-line);
+}
+
+/* The hero and the band behind the top bar: the turquoise wallpaper, with its long bright turquoise lines running
+   through the pebbled texture under a wash (dark in the dark theme, teal in the light one), a soft turquoise glow at the top right and rounded bottom
+   corners. The text gets a soft shadow instead of a heavier wash, so it still reads over the lines. */
+.client-hero,
+.client-main:not(:has(> .client-hero))::before {
+  background-color: var(--hero-base);
+  background-image:
+    radial-gradient(90% 70% at 88% 0%, rgba(45, 212, 191, 0.22), transparent 60%),
+    var(--hero-wash),
+    url('/textures/turquoise-wallpaper.webp');
+  background-size: auto, auto, cover;
+  background-position: center;
+  border-radius: 0 0 24px 24px;
+  box-shadow: inset 0 -1px 0 rgba(94, 234, 212, 0.25);
+  color: #fff;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55);
+}
+
+/* The logo's blue half is dark, so on the teal hero it is lifted, as in the coach menu. */
+.client-app:not([data-theme='dark']) .client-logo {
+  filter: brightness(1.75) saturate(1.1);
+}
+
+/* The chosen chip on the hero is a white pill with dark text, which needs no shadow. */
+.client-hero :is(.bg-white, .bg-\[\#ffffff\]) {
+  text-shadow: none;
+}
+
+/* A page that has no hero of its own gets a short band of it, so the top bar always sits on the texture. */
+.client-main:not(:has(> .client-hero))::before {
+  content: '';
+  display: block;
+  height: 5.5rem;
+  margin-inline: calc(50% - 50vw);
+  margin-bottom: 1.5rem;
+}
+
+/* Section labels: 11 px capitals in turquoise. */
+.client-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brand-text);
+}
+
+.client-card {
+  background: var(--card);
+  border: 1px solid var(--card-line);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+/* Icon tiles in three tints that follow the theme. In Dark: turquoise, violet (from the page glow) and amber. In Light
+   the last two are teal's neighbours, a soft blue and a soft sage, so the page stays in one family. */
+.client-tile-brand {
+  background: var(--brand-tint);
+  color: var(--brand-text);
+}
+.client-tile-violet {
+  background: var(--tile-violet);
+  color: var(--tile-violet-ink);
+}
+.client-tile-amber {
+  background: var(--tile-amber);
+  color: var(--tile-amber-ink);
+}
+
+/* Bottom sheets slide up in 250 ms. */
+.client-sheet {
+  margin: auto auto 0;
+  width: 100%;
+  max-width: 36rem;
+  max-height: 88dvh;
+  border: none;
+  border-top: 1px solid var(--card-line);
+  border-radius: 24px 24px 0 0;
+  padding: 0;
+  background: var(--card-solid);
+  color: var(--ink);
+}
+.client-sheet[open] {
+  animation: client-sheet-up 250ms ease-out;
+}
+.client-sheet::backdrop {
+  background: rgba(2, 8, 10, 0.55);
+}
+@keyframes client-sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .client-sheet[open] {
+    animation: none;
+  }
+  .client-app * {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* The confetti burst on the workout summary: small pieces fly out and fade, once. */
+.client-confetti > span {
+  position: absolute;
+  top: 0;
+  width: 8px;
+  height: 12px;
+  border-radius: 2px;
+  opacity: 0;
+  animation: client-confetti 1100ms ease-out 150ms forwards;
+}
+@keyframes client-confetti {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, 0) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx)), var(--dy)) rotate(var(--spin));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .client-confetti {
+    display: none;
+  }
+}

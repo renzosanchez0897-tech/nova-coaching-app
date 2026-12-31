@@ -1,0 +1,9 @@
+external_id,check_in_external_id,position,question_text,answer_text,answer_number
+ANS-001,CI-001,0,How many hours did you sleep on average?,7,7
+ANS-002,CI-001,1,How would you rate your energy this week from 1 to 5?,4,4
+ANS-003,CI-001,2,Anything you want your coach to know?,"Sore on Monday, fine by Wednesday.",
+ANS-004,CI-002,0,How many hours did you sleep on average?,7.5,7.5
+ANS-005,CI-002,1,How would you rate your energy this week from 1 to 5?,3,3
+ANS-006,CI-003,0,How many hours did you sleep on average?,6,6
+ANS-007,CI-003,1,How would you rate your energy this week from 1 to 5?,4,4
+ANS-008,CI-004,0,How many hours did you sleep on average?,8,8

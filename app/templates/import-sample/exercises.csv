@@ -1,0 +1,6 @@
+external_id,name,muscle_group,equipment,cue
+EX-001,Bench press,Chest,Barbell and bench,Shoulder blades pinched back.
+EX-002,Romanian deadlift,Legs,Barbell,Hinge at the hips with a soft knee.
+EX-003,Seated row,Back,Cable machine,Chest tall and pull to the lower ribs.
+EX-004,Goblet squat,Legs,Dumbbell,Keep the weight close to your chest.
+EX-005,Sample unassigned lift,,Cable machine,Sample row with no muscle group yet.

@@ -1,0 +1,185 @@
+@import "tailwindcss";
+
+/* NOVA design tokens. Components use these names, never raw colors.
+   Black and off-white carry the layout. Blue is the action colour (buttons, links, focus). Turquoise is the accent
+   (selected states, done marks, highlights). */
+@theme {
+  --color-canvas: #1a2830;
+  --color-surface: #ffffff;
+  --color-line: #dce3e6;
+  --color-ink: #0b0d10;
+  --color-muted: #56606b;
+  --color-primary: #1f5bd6;
+  --color-primary-hover: #1748b0;
+  --color-primary-soft: #e8f0fd;
+  --color-accent: #0c6f8f;
+  --color-accent-soft: #e3f4f8;
+  --color-turquoise: #2dd4bf;
+  --color-good: #0c6f8f;
+  --color-warn: #b45309;
+  --color-bad: #b91c1c;
+  --color-sidebar: #0b0d10;
+  --color-sidebar-line: #1e2329;
+  --radius-card: 16px;
+  --radius-control: 10px;
+  --radius-chip: 8px;
+  --font-sans: var(--font-geist-sans), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  background: var(--color-canvas);
+  color: #e5e7eb;
+  font-family: var(--font-sans);
+  -webkit-text-size-adjust: 100%;
+}
+
+/* The coach top bar is sticky and wraps to two rows on narrower screens (about 125px). A link to a section (#id), such as
+   New meal plan or Add client, would otherwise leave the section's heading under the bar. In the base layer, so a page can
+   still set its own margin. */
+@layer base {
+  [id] {
+    scroll-margin-top: 9rem;
+  }
+}
+
+/* Today: the burst of colour on a streak milestone. Turned off for people who ask for less motion. */
+@keyframes today-confetti-fall {
+  0% {
+    transform: translateY(-120%) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(330%) rotate(540deg);
+    opacity: 0;
+  }
+}
+
+.today-confetti-piece {
+  animation: today-confetti-fall 1.6s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .today-confetti-piece {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/* The page look: mid-dark teal slate with soft glows, frosted glass cards, turquoise accents and light text. */
+body {
+  background:
+    radial-gradient(60% 40% at 8% 0%, rgba(20, 184, 176, 0.2), transparent 60%),
+    radial-gradient(50% 40% at 100% 100%, rgba(139, 92, 246, 0.14), transparent 60%),
+    linear-gradient(160deg, #22333a 0%, #1a2830 55%, #1d2c35 100%);
+  color: #e6f4f3;
+}
+
+/* Cards and other white surfaces become frosted glass. */
+.bg-white,
+.bg-surface {
+  background-color: rgba(30, 50, 58, 0.62);
+  border-color: rgba(94, 234, 212, 0.16);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  color: #e6f4f3;
+}
+/* Menus that open over the page (FloatingMenu): solid teal, not frosted, so the rows behind them do not show through. */
+.menu-surface {
+  background-color: #20363e;
+  border: 1px solid rgba(94, 234, 212, 0.28);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+  color: #e6f4f3;
+}
+:is(input, select, textarea).bg-white,
+:is(input, select, textarea).bg-surface {
+  background-color: rgba(12, 26, 32, 0.6);
+  border-color: rgba(94, 234, 212, 0.22);
+  color: #ecfeff;
+}
+:is(input, select, textarea)::placeholder {
+  color: #6f9a9c;
+}
+
+/* Soft tints and light surfaces. */
+.bg-neutral-50,
+.bg-neutral-100,
+.bg-neutral-200 {
+  background-color: rgba(94, 234, 212, 0.08);
+}
+/* The same light greys on hover (menu items, ⋯ buttons, list rows), which otherwise flash white under light text. */
+.hover\:bg-neutral-50:hover,
+.hover\:bg-neutral-100:hover,
+.hover\:bg-neutral-200:hover {
+  background-color: rgba(94, 234, 212, 0.12);
+}
+.bg-primary-soft {
+  background-color: rgba(45, 212, 191, 0.16);
+}
+.bg-accent-soft {
+  background-color: rgba(94, 234, 212, 0.14);
+}
+.bg-red-50 {
+  background-color: rgba(248, 113, 113, 0.14);
+}
+.bg-amber-50 {
+  background-color: rgba(251, 191, 36, 0.14);
+}
+.bg-canvas {
+  background-color: rgba(26, 40, 48, 0.8);
+}
+
+/* Turquoise primary buttons. */
+.bg-primary {
+  background-image: linear-gradient(135deg, #14b8a6 0%, #0e7490 100%);
+}
+
+/* Text on the dark page. */
+.text-neutral-900,
+.text-ink {
+  color: #f0fdfa;
+}
+.text-neutral-800,
+.text-neutral-700 {
+  color: #cce7e6;
+}
+.text-neutral-600,
+.text-muted {
+  color: #9fbdbd;
+}
+.text-neutral-500 {
+  color: #7fa3a5;
+}
+.text-primary {
+  color: #5eead4;
+}
+.text-accent {
+  color: #99f6e4;
+}
+.text-red-700,
+.text-red-800,
+.text-bad {
+  color: #fca5a5;
+}
+.text-amber-900,
+.text-warn {
+  color: #fde68a;
+}
+.text-good {
+  color: #86efac;
+}
+
+/* Borders and dividers in soft turquoise. */
+.border-neutral-200,
+.border-neutral-300,
+.border-neutral-400,
+.border-line {
+  border-color: rgba(94, 234, 212, 0.18);
+}
+[class*='divide-neutral-200'] > * {
+  border-color: rgba(94, 234, 212, 0.14);
+}

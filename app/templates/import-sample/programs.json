@@ -1,0 +1,60 @@
+{
+  "programs": [
+    {
+      "external_id": "PRG-001",
+      "client_external_id": "SC-001",
+      "name": "Strength block",
+      "description": "Three weeks of push, pull and legs. Sample description, invented.",
+      "starts_on": "2026-09-07",
+      "ends_on": "2026-09-20",
+      "weeks": [
+        {
+          "week_number": 1,
+          "days": [
+            {
+              "day_number": 1,
+              "title": "Push",
+              "notes": "Warm up for ten minutes first.",
+              "exercises": [
+                { "position": 0, "exercise_external_id": "EX-001", "exercise_name": "Bench press", "sets": 3, "reps": "8", "rest_seconds": 120, "notes": null },
+                { "position": 1, "exercise_external_id": "EX-003", "exercise_name": "Seated row", "sets": 3, "reps": "10", "rest_seconds": 90, "notes": null }
+              ]
+            },
+            {
+              "day_number": 2,
+              "title": "Legs",
+              "notes": null,
+              "exercises": [
+                { "position": 0, "exercise_external_id": "EX-004", "exercise_name": "Goblet squat", "sets": 3, "reps": "10", "rest_seconds": 90, "notes": null },
+                { "position": 1, "exercise_external_id": "EX-002", "exercise_name": "Romanian deadlift", "sets": 3, "reps": "8", "rest_seconds": 120, "notes": null }
+              ]
+            }
+          ]
+        },
+        {
+          "week_number": 2,
+          "days": [
+            {
+              "day_number": 1,
+              "title": "Push",
+              "notes": "Add weight if the last set felt easy.",
+              "exercises": [
+                { "position": 0, "exercise_external_id": "EX-001", "exercise_name": "Bench press", "sets": 4, "reps": "6", "rest_seconds": 150, "notes": null },
+                { "position": 1, "exercise_external_id": "EX-003", "exercise_name": "Seated row", "sets": 3, "reps": "10", "rest_seconds": 90, "notes": null }
+              ]
+            },
+            {
+              "day_number": 2,
+              "title": "Legs",
+              "notes": null,
+              "exercises": [
+                { "position": 0, "exercise_external_id": "EX-004", "exercise_name": "Goblet squat", "sets": 3, "reps": "8", "rest_seconds": 90, "notes": null },
+                { "position": 1, "exercise_external_id": "EX-002", "exercise_name": "Romanian deadlift", "sets": 4, "reps": "6", "rest_seconds": 150, "notes": null }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

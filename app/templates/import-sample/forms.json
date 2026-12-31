@@ -1,0 +1,9 @@
+{
+  "forms": [
+    {
+      "external_id": "FRM-001",
+      "title": "Weekly check-in",
+      "type": "check_in"
+    }
+  ]
+}

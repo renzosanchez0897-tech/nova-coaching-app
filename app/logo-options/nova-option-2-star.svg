@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 160" width="400" height="160">
+  <rect width="400" height="160" fill="#050b0d"/>
+  <path d="M116 80 L82.9 85.4 L102.5 112.5 L75.4 92.9 L70 126 L64.6 92.9 L37.5 112.5 L57.1 85.4 L24 80 L57.1 74.6 L37.5 47.5 L64.6 67.1 L70 34 L75.4 67.1 L102.5 47.5 L82.9 74.6 Z" fill="#2dd4bf"/>
+  <text x="150" y="93" font-family="Helvetica Neue, Arial, sans-serif" font-size="40" font-weight="700" letter-spacing="10" fill="#ffffff">NOVA</text>
+</svg>

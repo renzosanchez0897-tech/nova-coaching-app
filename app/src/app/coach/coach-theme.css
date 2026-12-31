@@ -1,0 +1,198 @@
+/* The coach side's look, "Teal mist": NOVA teal for the menu, the buttons and the two main number boxes, on a light page
+   whose greys, lines and tints all carry a little of the same teal.
+
+   The names sit under body:has(.coach-app, .auth-page), so the pages before sign-in (auth-backdrop.tsx) share them and the
+   client app keeps its own styles. The scope is the body, not the shell, because the ⋯ menus (FloatingMenu) and the footer
+   are drawn outside the shell.
+
+   The coach pages are written with the shared colour names. globals.css turns those names dark for the whole site; this
+   file gives the names their Teal mist values and then puts each class globals.css changed back on its own name. */
+
+body:has(.coach-app, .auth-page) {
+  --color-canvas: #f1f6f4;
+  --color-surface: #ffffff;
+  --color-line: #d5e3e0;
+  --color-ink: #12343b;
+  --color-muted: #4f6a6e;
+  --color-primary: #14606b;
+  --color-primary-hover: #0f4e58;
+  --color-primary-soft: #dcecea;
+  --color-accent: #14606b;
+  --color-accent-soft: #dcecea;
+  --color-turquoise: #35a79c;
+  --color-good: #14606b;
+  --color-warn: #85490f;
+  --color-bad: #ab2f2a;
+
+  --color-neutral-50: #eef5f3;
+  --color-neutral-100: #e6f0ee;
+  --color-neutral-200: #d5e3e0;
+  --color-neutral-300: #b9cdc9;
+  --color-neutral-400: #b9cdc9;
+  --color-neutral-500: #4f6a6e;
+  --color-neutral-600: #4f6a6e;
+  --color-neutral-700: #33525a;
+  --color-neutral-800: #274851;
+  --color-neutral-900: #12343b;
+  --color-red-50: #fbe9e6;
+  --color-red-300: #e3a8a2;
+  --color-red-700: #ab2f2a;
+  --color-red-800: #93261f;
+  --color-amber-50: #fbf0da;
+  --color-amber-300: #e2c283;
+  --color-amber-900: #7a430e;
+  --color-emerald-50: #dcecea;
+  --color-emerald-900: #0f4c56;
+  --color-green-800: #14606b;
+
+  --radius-md: 10px;
+  --radius-lg: 16px;
+
+  /* The dark end of the family: the menu and the two main number boxes. */
+  --coach-deep: #0f424b;
+  --coach-deep-lit: #1a6470;
+  --coach-mint: #8fe3d6;
+
+  background: var(--color-canvas);
+  color: var(--color-ink);
+
+  /* Cards, menus and fields: solid white with a thin line, no frosted glass. */
+  :is(.bg-white, .bg-surface) {
+    background-color: var(--color-surface);
+    border-color: var(--color-line);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    color: var(--color-ink);
+  }
+  .menu-surface {
+    background-color: var(--color-surface);
+    border-color: var(--color-line);
+    box-shadow: 0 14px 36px rgb(12 50 58 / 0.18);
+    color: var(--color-ink);
+  }
+  .shadow-sm {
+    box-shadow: 0 1px 2px rgb(12 50 58 / 0.05);
+  }
+  :is(input, select, textarea):is(.bg-white, .bg-surface) {
+    background-color: var(--color-surface);
+    border-color: var(--color-neutral-300);
+    color: var(--color-ink);
+  }
+  :is(input, select, textarea)::placeholder {
+    color: var(--color-muted);
+  }
+
+  /* Soft fills. On a white card, bg-canvas is a chip or an empty bar, so it is a step darker than the page. */
+  .bg-neutral-50 {
+    background-color: var(--color-neutral-50);
+  }
+  :is(.bg-neutral-100, .bg-canvas) {
+    background-color: var(--color-neutral-100);
+  }
+  .bg-neutral-200 {
+    background-color: var(--color-neutral-200);
+  }
+  :is(.bg-primary-soft, .bg-accent-soft) {
+    background-color: var(--color-accent-soft);
+  }
+  .bg-red-50 {
+    background-color: var(--color-red-50);
+  }
+  .bg-amber-50 {
+    background-color: var(--color-amber-50);
+  }
+  .bg-primary {
+    background-image: none;
+  }
+  :is(.hover\:bg-neutral-50, .hover\:bg-neutral-100, .hover\:bg-neutral-200, .hover\:bg-canvas):hover {
+    background-color: var(--color-neutral-100);
+  }
+  .hover\:bg-red-50:hover {
+    background-color: var(--color-red-50);
+  }
+
+  /* Text. */
+  :is(.text-neutral-900, .text-ink) {
+    color: var(--color-ink);
+  }
+  .text-neutral-800 {
+    color: var(--color-neutral-800);
+  }
+  .text-neutral-700 {
+    color: var(--color-neutral-700);
+  }
+  :is(.text-neutral-600, .text-neutral-500, .text-muted) {
+    color: var(--color-muted);
+  }
+  :is(.text-primary, .text-accent, .text-good) {
+    color: var(--color-accent);
+  }
+  :is(.text-red-700, .text-bad) {
+    color: var(--color-bad);
+  }
+  .text-red-800 {
+    color: var(--color-red-800);
+  }
+  .text-warn {
+    color: var(--color-warn);
+  }
+  .text-amber-900 {
+    color: var(--color-amber-900);
+  }
+  .hover\:text-ink:hover {
+    color: var(--color-ink);
+  }
+  .hover\:text-accent:hover {
+    color: var(--color-accent);
+  }
+
+  /* Lines. The chosen state comes last, because a chosen button carries both its resting line and this one. */
+  :is(.border-neutral-200, .border-line) {
+    border-color: var(--color-line);
+  }
+  :is(.border-neutral-300, .border-neutral-400) {
+    border-color: var(--color-neutral-300);
+  }
+  [class*='divide-neutral-200'] > * {
+    border-color: var(--color-line);
+  }
+  :is(.border-primary, .border-accent, .hover\:border-accent:hover) {
+    border-color: var(--color-accent);
+  }
+}
+
+/* The menu: the turquoise pebbled texture under a teal wash, light enough that the pebbles show. The accent is mint in
+   here, for the marker beside the open page and for the focus ring. */
+.coach-sidebar {
+  --color-accent: var(--coach-mint);
+  background-color: var(--coach-deep);
+  background-image: linear-gradient(180deg, rgb(14 70 79 / 0.86), rgb(9 48 56 / 0.93)), url('/textures/turquoise-tile.webp');
+  background-size: auto, 512px 512px;
+}
+
+/* The dashboard's number boxes: two strong ones for the numbers a coach acts on, soft ones for the rest. */
+.coach-tile {
+  border-radius: var(--radius-card);
+  background: var(--color-accent-soft);
+  color: #0f4c56;
+}
+.coach-tile-small {
+  color: #3b6066;
+}
+.coach-tile-strong {
+  background: linear-gradient(150deg, var(--coach-deep-lit), var(--coach-deep));
+  color: #ffffff;
+}
+.coach-tile-strong .coach-tile-small {
+  color: #d2f1ec;
+}
+
+/* The site footer runs under the whole page, menu included, so on a computer the menu's teal, as it is
+   at the foot of the menu, carries on into it. */
+@media screen and (min-width: 48rem) {
+  body:has(.coach-app) > footer.border-t {
+    border-color: transparent;
+    background: linear-gradient(90deg, #0b343c 15rem, var(--color-canvas) 15rem);
+    padding-left: 16rem;
+  }
+}

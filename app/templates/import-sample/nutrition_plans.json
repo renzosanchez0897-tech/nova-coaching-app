@@ -1,0 +1,39 @@
+{
+  "plans": [
+    {
+      "external_id": "NP-001",
+      "client_external_id": "SC-001",
+      "starts_on": "2026-09-01",
+      "day_type": "training",
+      "notes": "Training-day plan. Sample note, invented.",
+      "targets": { "kcal": 2100, "protein_g": 160, "carbs_g": 210, "fat_g": 65 },
+      "meals": [
+        {
+          "position": 0,
+          "name": "Breakfast",
+          "notes": "Eat within an hour of waking.",
+          "items": [
+            { "food_name": "Greek yogurt, plain", "grams": 200 },
+            { "food_name": "Rolled oats, dry", "grams": 50 },
+            { "food_name": "Whole egg, boiled", "count_unit": "piece", "count": 2 }
+          ]
+        },
+        {
+          "position": 1,
+          "name": "Lunch",
+          "items": [
+            { "food_name": "Chicken breast, roasted", "grams": 150 },
+            { "food_name": "Brown rice, cooked", "grams": 180 }
+          ]
+        },
+        {
+          "position": 2,
+          "name": "Snack",
+          "items": [
+            { "food_name": "Protein shake, whey", "count_unit": "serving", "count": 1 }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+external_id,client_external_id,log_date,question,answer
+HA-001,SC-001,2026-09-07,Did you sleep seven hours or more?,Yes
+HA-002,SC-001,2026-09-07,"Water intake, in litres",2.5
+HA-003,SC-001,2026-09-08,Did you train today?,

@@ -1,0 +1,9 @@
+external_id,client_external_id,metric,measured_on,value,unit
+BM-001,SC-001,weight,2026-09-01,72.4,kg
+BM-002,SC-001,weight,2026-09-08,71.9,kg
+BM-003,SC-001,waist,2026-09-01,84.0,cm
+BM-004,SC-001,body_fat,2026-09-01,24.5,%
+BM-005,SC-002,weight,2026-10-01,181.2,lb
+BM-006,SC-002,hips,2026-10-01,41.5,in
+BM-007,SC-003,weight,2026-08-15,64.8,kg
+BM-008,SC-003,weight,2026-08-22,64.2,kg

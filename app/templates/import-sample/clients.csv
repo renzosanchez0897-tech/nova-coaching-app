@@ -1,0 +1,4 @@
+external_id,name,email,phone,birth_date,sex,start_date,goal,package,unit_pref,timezone,phase,checkin_day,checkin_every_weeks
+SC-001,Sample Client A,sample.a@example.test,,1990-04-12,female,2026-09-01,Build strength and sleep better,Monthly coaching,kg,Europe/London,active,mon,1
+SC-002,Sample Client B,sample.b@example.test,+1 555 0100,,male,2026-10-01,Lose body fat,Quarterly coaching,lb,America/New_York,paused,,
+SC-003,Sample Client C,,,1985-07-30,prefer_not_to_say,2026-08-15,General fitness,,kg,Australia/Sydney,imported,,
